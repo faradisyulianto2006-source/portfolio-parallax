@@ -1,65 +1,127 @@
-import Image from "next/image";
+"use client";
 
 export default function Home() {
+  const navItems = [
+    { name: "Home", href: "#home" },
+    { name: "About", href: "#about" },
+    { name: "Contact", href: "#contact" },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="flex min-h-screen flex-col items-center justify-between px-6 sm:px-12 overflow-x-hidden">
+      <Nav name="Faradis" navItems={navItems} />
+      <Heroes />
+      <Experiences />
+    </main>
+  );
+}
+
+// Navbar
+import { Menu, X, Download } from "lucide-react";
+import { useState } from "react";
+import Link from "next/link";
+
+const Nav = ({
+  name,
+  navItems,
+}: {
+  name: string;
+  navItems: Array<{ name: string; href: string }>;
+}) => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  return (
+    <nav className="fixed top-0 left-0 w-full max-w-screen z-10 py-3">
+      <div className="container mx-auto px-6 py-2 flex items-center justify-between">
+        <Link
+          className={`text-xl font-bold ${isMenuOpen ? "text-foreground z-10" : "text-foreround"} sm:text-foreground`}
+          href="/"
+        >
+          {name} <span className="text-gray-500">Portfolio</span>
+        </Link>
+
+        <ul
+          className={`${isMenuOpen ? "flex flex-col sm:flex-row justify-center fixed m y-52 text-center w-full top-0 sm:w-fit left-0 bg-gray-100/80 text-foreground rounded-xl h-full sm:h-fit sm:bg-transparent" : "hidden"} sm:text-foreground sm:static sm:flex gap-6`}
+        >
+          {navItems.map((item) => (
+            <li key={item.href} className="m-0 w-full">
+              <a
+                href={item.href}
+                className="text-6xl font-bold sm:text-lg text-white-700 hover:text-white-900"
+              >
+                {item.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <Menu
+          className={`sm:hidden ${isMenuOpen ? "hidden" : "block"} cursor-pointer text-foreground`}
+          onClick={toggleMenu}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <X
+          className={`sm:hidden ${isMenuOpen ? "block" : "hidden"} cursor-pointer z-50 text-foreground`}
+          onClick={toggleMenu}
+        />
+      </div>
+    </nav>
+  );
+};
+
+// Heroes
+import { Button } from "@/components/ui/button";
+import Image from "next/image";
+
+const Heroes = () => {
+  return (
+    <>
+      <section
+        id="home"
+        className="h-screen flex flex-col items-center justify-start pt-32 sm:p-0r w-full relative"
+      >
+        <div className="absolute left-0 bottom-16">
+          <h2 className="sm:text-xl md:text-4xl">Welcome to My Portfolio</h2>
+          <p className="text-4xl sm:text-6xl md:text-8xl font-bold before:content-['Faradis Yulianto']">Faradis Yulianto</p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+        <div className="flex w-full flex-col-reverse sm:flex-row items-start justify-start gap-12">
+          <div className="">
+            <div className="text-xl sm:text-2xl font-medium text-gray-500 w-3/4 sm:max-w-2xl">
+              A Software Engineering students at{" "}
+              <span className="text-foreground">Gadjah Mada University</span>,{" "}
+              <br />
+              Currently specializing{" "}
+              <span className="text-foreground">FrontEnd Development</span>,
+              with a passion for crafting engaging user experiences. <br />
+            </div>
+            <Button
+              className="mt-4 rounded-full cursor-pointer"
+              variant="outline"
+            >
+              <Download /> View My Work
+            </Button>
+          </div>
+          <div className="absolute w-82 h-128 rotate-12 -right-12 sm:right-12 bottom-12 sm:-translate-y-1/2 sm:top-1/2 -z-1 blur-sm opacity-30 xl:blur-none xl:opacity-100">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/profile/image.jpg"
+              alt="Hero Image"
+              className="object-cover rounded-4xl"
+              fill={true}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+    </>
+  );
+};
+
+const Experiences = () => {
+  return (
+    <section id="about" className="min-h-screen flex items-center justify-center">
+      <h2 className="text-4xl font-bold">About Me</h2>
+    </section>
   );
 }
